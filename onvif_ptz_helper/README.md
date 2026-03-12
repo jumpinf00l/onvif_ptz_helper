@@ -11,21 +11,6 @@ This Home Assistant App was specifically developed to assist with adding [Frigat
 - <b>Robust Connectivity:</b> Automatic reconnection logic with configurable backoff.
 - <b>Standalone:</b> Talks directly to the camera and doesn't require plug-ins or additional configuration in applications or services like Frigate.
 
-## 💡 Inspired By / Attribution:
-ONVIF PTZ Helper was developed with the following attributions in mind:<br>
-<br>
-[Frigate NVR™ - Realtime Object Detection for IP Cameras](https://github.com/blakeblackshear/frigate)<br>
-ONVIF PTZ Helper seeks to extend the support of products like Frigate to allow Autotracking to be configured for unsupported PTZ cameras.<br>
-<br>
-[Zeep: Python SOAP client](https://github.com/mvantellingen/python-zeep)<br>
-ONVIF PTZ Helper uses the Python Zeep library for SOAP connections to the camera.<br>
-<br>
-[python-onvif-zeep](https://github.com/FalkTannhaeuser/python-onvif-zeep)<br>
-ONVIF PTZ Helper uses the Python ONVIF Zeep library to interface with the camera's Media and PTZ services.<br>
-<br>
-[Open Network Video Interface Forum (ONVIF)](https://onvif.org)<br>
-ONVIF PTZ Helper uses ONVIF which is an industry standard set of interfaces (e.g. using SOAP and XML) which is administered by the Open Network Video Interface Forum.<br>
-
 ## ✅ Tested Camera Models<a name="tested-camera-models"></a>
 The below camera makes and models have been tested with Frigate Autotracking.
 | Brand | Model | Working Status | idle_polling_interval | active_polling_interval | active_polling_history | Notes |
@@ -57,10 +42,11 @@ There are a few ways to add an App repository to Home Assistant and install an A
 
 ## ℹ️ General Notes
 The following notes apply in all cases.
-- Don't use your camera's admin account, a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming is specifically not used and not required.
+- Don't use your camera's admin account; a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming permission is specifically not used, not required, and not recommended.
 - You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration. See the manufacturer's documentation for further information.
-- Avoid overloading your camera's CPU with unnecessarily short polling intervals, especially once PTZ movement is detected when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
-- The App container is configured for cold backups, so will be shut down while Home Assistant performs a backups and will be automatically restarted. This avoids potentially backing up temporary connection information and ensures that the App container always starts fresh when restoring a backup.
+- Avoid overloading your camera's CPU with unnecessarily short polling intervals - especially the active polling interval when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
+- The App container is configured for cold backups, so Home Assistant will shut the App container down while it performs a backup and will automatically restart it once the backup is complete. This avoids potentially backing up temporary connection information and ensures that the App container will always start fresh after restoring a backup.
+   - The App container will be stopped and started each day as expected if daily Home Assistant backups are enabled.
 
 ## 🦅 Frigate Notes
 The following notes are specific to Frigate Autotracking, but may apply to other applications or services.
@@ -126,6 +112,21 @@ cameras:
 
 <b>Q:</b> Why is my <i>\<insert thing></i> doing <i>\<insert problem></i> since I configured ONVIF PTZ Helper?<br>
 <b>A:</b> Sorry, this is open-source software with no support, warranty, liability, etc. Please try to resolve the issue yourself, then document the issue and resolution and raise a PR or submit an issue.
+
+## 💡 Inspired By / Attribution:
+ONVIF PTZ Helper was developed with the following attributions in mind:<br>
+<br>
+[Frigate NVR™ - Realtime Object Detection for IP Cameras](https://github.com/blakeblackshear/frigate)<br>
+ONVIF PTZ Helper seeks to extend the support of products like Frigate to allow Autotracking to be configured for unsupported PTZ cameras.<br>
+<br>
+[Zeep: Python SOAP client](https://github.com/mvantellingen/python-zeep)<br>
+ONVIF PTZ Helper uses the Python Zeep library for SOAP connections to the camera.<br>
+<br>
+[python-onvif-zeep](https://github.com/FalkTannhaeuser/python-onvif-zeep)<br>
+ONVIF PTZ Helper uses the Python ONVIF Zeep library to interface with the camera's Media and PTZ services.<br>
+<br>
+[Open Network Video Interface Forum (ONVIF)](https://onvif.org)<br>
+ONVIF PTZ Helper uses ONVIF which is an industry standard set of interfaces (e.g. using SOAP and XML) which is administered by the Open Network Video Interface Forum.<br>
 
 ## ⚖️ The Necessary Disclaimer:
 Please read this carefully before using this software.
