@@ -60,6 +60,7 @@ The following notes apply in all cases.
 - Don't use your camera's admin account, a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming is specifically not used and not required.
 - You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration. See the manufacturer's documentation for further information.
 - Avoid overloading your camera's CPU with unnecessarily short polling intervals, especially once PTZ movement is detected when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
+- The App container is configured for cold backups, so will be shut down while Home Assistant performs a backups and will be automatically restarted. This avoids potentially backing up temporary connection information and ensures that the App container always starts fresh when restoring a backup.
 
 ## 🦅 Frigate Notes
 The following notes are specific to Frigate Autotracking, but may apply to other applications or services.
