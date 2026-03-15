@@ -18,6 +18,23 @@ The below camera makes and models have been tested with Frigate Autotracking.
 | Hikvision | DS-2DE4A425IW-DE | ✅ Working  | 0.5 | 0.2 | 3 | - Untested with zooming |
 | Hikvision | DS-2DE2A404IW-DE3 | ⚠️ Working (see note) | 0.5 | 0.3 | 3 | - Untested with zooming <br>- mechanical PTZ movement is slow and may lose subjects more easily |
 
+## ℹ️ General Notes
+The following notes apply in all cases.
+- Don't use your camera's admin account; a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming permission is specifically not used, not required, and not recommended.
+- You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration. See the manufacturer's documentation for further information.
+- Avoid overloading your camera's CPU with unnecessarily short polling intervals - especially the active polling interval when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
+- The App container is configured for cold backups, so Home Assistant will shut the App container down while it performs a backup and will automatically restart it once the backup is complete. This avoids potentially backing up temporary connection information and ensures that the App container will always start fresh after restoring a backup.
+   - The App container will be stopped and started each day as expected if daily Home Assistant backups are enabled.
+
+## 🦅 Frigate Notes
+The following notes are specific to Frigate Autotracking, but may apply to other applications or services.
+- It may take several attempts for Frigate Autotracking calibration to complete successfully. Watch the log output of your Frigate App/container to see the calibration progresson and watch for calibration failures.
+- Set ONFIV PTZ Helper's polling intervals and history configuration conservatively (around 0.5 sec) at first to account for slower camera motors, then progressively to try to reduce the idle and active intervals to tune the best performance for your camera. Run Frigate Autotracking calibration each time by removing the `movement_weights` dictionary from your configuration and setting `calibrate_on_startup` to true (see [Frigate Camera Autotracking](https://docs.frigate.video/configuration/autotracking/)).
+- Retry Autotracking calibration with your desired configuration 2-3 times before changing your configuration since it may fail the first time but succeed following times with no changes.
+> [!CAUTION]
+> <b>The Frigate web service will not run during Autotracking calibration (see [Frigate Camera Autotracking > Calibration](https://docs.frigate.video/configuration/autotracking/#calibration))</b>.<br>This is normal and prevents other Frigate services from interrupting the Autotracking calibration. This is not a result of ONVIF PTZ Helper, and the web service will start once calibration is complete which may take several minutes. If there are no Autotracking progress updates in the Frigate App/container logs console after the initial update, check your ONVIF PTZ Helper configuration and log output to confirm that it is able to connect to the camera and poll its 'PanTilt' and 'Zoom' correctly (try 'DEBUG' logging).
+- ONVIF PTZ Helper does not change the support status of cameras with Frigate; cameras which are unsupported for Frigate Autotracking remain unsupported. Working ≠ supported.
+
 ## 🛠 Installation
 There are a few ways to add an App repository to Home Assistant and install an App, here are two:
 ### Using links
@@ -39,23 +56,6 @@ There are a few ways to add an App repository to Home Assistant and install an A
 5. Click Onvif PTZ Helper
 6. Click Install
 7. Configure the options via the Configuration tab (see [Configuration](#configuration))
-
-## ℹ️ General Notes
-The following notes apply in all cases.
-- Don't use your camera's admin account; a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming permission is specifically not used, not required, and not recommended.
-- You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration. See the manufacturer's documentation for further information.
-- Avoid overloading your camera's CPU with unnecessarily short polling intervals - especially the active polling interval when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
-- The App container is configured for cold backups, so Home Assistant will shut the App container down while it performs a backup and will automatically restart it once the backup is complete. This avoids potentially backing up temporary connection information and ensures that the App container will always start fresh after restoring a backup.
-   - The App container will be stopped and started each day as expected if daily Home Assistant backups are enabled.
-
-## 🦅 Frigate Notes
-The following notes are specific to Frigate Autotracking, but may apply to other applications or services.
-- It may take several attempts for Frigate Autotracking calibration to complete successfully. Watch the log output of your Frigate App/container to see the calibration progresson and watch for calibration failures.
-- Set ONFIV PTZ Helper's polling intervals and history configuration conservatively (around 0.5 sec) at first to account for slower camera motors, then progressively to try to reduce the idle and active intervals to tune the best performance for your camera. Run Frigate Autotracking calibration each time by removing the `movement_weights` dictionary from your configuration and setting `calibrate_on_startup` to true (see [Frigate Camera Autotracking](https://docs.frigate.video/configuration/autotracking/)).
-- Retry Autotracking calibration with your desired configuration 2-3 times before changing your configuration since it may fail the first time but succeed following times with no changes.
-> [!CAUTION]
-> <b>The Frigate web service will not run during Autotracking calibration (see [Frigate Camera Autotracking > Calibration](https://docs.frigate.video/configuration/autotracking/#calibration))</b>.<br>This is normal and prevents other Frigate services from interrupting the Autotracking calibration. This is not a result of ONVIF PTZ Helper, and the web service will start once calibration is complete which may take several minutes. If there are no Autotracking progress updates in the Frigate App/container logs console after the initial update, check your ONVIF PTZ Helper configuration and log output to confirm that it is able to connect to the camera and poll its 'PanTilt' and 'Zoom' correctly (try 'DEBUG' logging).
-- ONVIF PTZ Helper does not change the support status of cameras with Frigate; cameras which are unsupported for Frigate Autotracking remain unsupported. Working ≠ supported.
 
 ## ⚙️ Configuration<a name="configuration"></a>
 ### Configuration options
