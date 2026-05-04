@@ -1,7 +1,7 @@
 # ONVIF PTZ Helper
-A lightweight Home Assistant App (formerly Add-On) to help PTZ cameras which don't reliably report or update their 'PanTilt' and 'Zoom' status, such as continuing to report "Moving" when the camera is not actually moving and not reporting "Idle". It detects changes in the PTZ coordinates and automatically sends a 'Stop' command once the camera stabilises, which ensures that the camera updates the 'PanTilt' and 'Zoom' statuses to "Idle".
+A lightweight Home Assistant App (formerly Add-On) to help PTZ cameras which don't reliably report or update their 'PanTilt' and 'Zoom' status. This helps in cases such as where a camera continues to report "Moving" when the camera is not actually moving but not reporting "Idle". It detects changes in the PTZ coordinates and automatically sends a 'Stop' command once the camera stabilises, which ensures that the camera updates the 'PanTilt' and 'Zoom' statuses to "Idle".
 
-This Home Assistant App was specifically developed to assist with adding [Frigate Autotracking](https://docs.frigate.video/configuration/autotracking/) to unsupported cameras [such as the ones tested below](#tested-camera-models), but it may help with other applications or services which rely on reliable 'PanTilt' and 'Zoom' statuses.
+This Home Assistant App was specifically developed to assist with expanding [Frigate Autotracking](https://docs.frigate.video/configuration/autotracking/) to unsupported cameras [such as the ones tested below](#tested-camera-models), but it may help in other cases which rely on reliable 'PanTilt' and 'Zoom' statuses.
 
 ## 🚀 Features
 - <b>Lightweight:</b> Consumes bugger all system resources on the Home Assistant host.
@@ -9,7 +9,7 @@ This Home Assistant App was specifically developed to assist with adding [Frigat
 - <b>Adaptive Polling:</b> Switches between idle and active polling intervals to save CPU and network bandwidth.
 - <b>Home Assistant Ready:</b> Designed to deploy as a Home Assistant App (you're running Frigate in Home Assistant, right?).
 - <b>Robust Connectivity:</b> Automatic reconnection logic with configurable backoff.
-- <b>Standalone:</b> Talks directly to the camera and doesn't require plug-ins or additional configuration in applications or services like Frigate.
+- <b>Standalone:</b> Talks directly to the camera and doesn't require plug-ins or additional configuration in cases like Frigate.
 
 ## ✅ Tested Camera Models<a name="tested-camera-models"></a>
 The below camera makes and models have been tested with Frigate Autotracking.
@@ -20,10 +20,15 @@ The below camera makes and models have been tested with Frigate Autotracking.
 
 ## ℹ️ General Notes
 The following notes apply in all cases.
-- Don't use your camera's admin account; a dedicated camera account for ONVIF PTZ Helper is recommended for security. Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ - video streaming permission is specifically not used, not required, and not recommended.
-- You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration. See the manufacturer's documentation for further information.
-- Avoid overloading your camera's CPU with unnecessarily short polling intervals - especially the active polling interval when CPU usage is most likely at its highest. Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
-- The App container is configured for cold backups, so Home Assistant will shut the App container down while it performs a backup and will automatically restart it once the backup is complete. This avoids potentially backing up temporary connection information and ensures that the App container will always start fresh after restoring a backup.
+- Don't use your camera's admin account; a dedicated camera account for ONVIF PTZ Helper is recommended for security.
+   - Configure only the essential security roles/permissions required to allow ONVIF PTZ Helper to log into and control PTZ.
+   - Video streaming permission is specifically not used, not required, and not recommended.
+- You may need to enable the ONVIF interface or configure a separate ONVIF account in your camera's configuration.
+   - See the manufacturer's documentation for further information.
+- Avoid overloading your camera's CPU with unnecessarily short polling intervals - especially the active polling interval when CPU usage is most likely at its highest.
+   - Most cameras will take around 0.5 - 1 second to move to any position, so polling intervals that are short enough to detect PTZ movement starting and stopping in a timely fashion are all that is needed.
+- The App container is configured for cold backups, so Home Assistant will shut the App container down while it performs a backup and will automatically restart it once the backup is complete.
+   - This avoids potentially backing up temporary connection information and ensures that the App container will always start fresh after restoring a backup.
    - The App container will be stopped and started each day as expected if daily Home Assistant backups are enabled.
 
 ## 🦅 Frigate Notes
@@ -59,9 +64,6 @@ There are a few ways to add an App repository to Home Assistant and install an A
 
 ## ⚙️ Configuration<a name="configuration"></a>
 ### Configuration options
-> [!NOTE]
-> Home Assistant currently seems to have a bug which prevents the configuration option translations from appearing in the front-end. Please see the YAML options in the table below for translated names and descriptions of the options when adding a camera.
-
 The ONVIF PTZ Helper Home Assistant App accepts the below configuration:
 
 | Option | Sub-option | YAML option | Description | Type | Required | Example | Default |
